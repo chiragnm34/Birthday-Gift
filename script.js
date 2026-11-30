@@ -560,23 +560,21 @@ function closeGiftModal() {
 
 /* ─── SPECIAL BOX 3: LOVE & BIRTHDAY LETTER (TYPEWRITER ANIMATION) ─── */
 const LETTER_SECTIONS = [
-  {
-    id: 'letter-headline-el',
-    text: "Happy Birthday to my favourite\nperson! ❤️"
-  },
-  {
-    id: 'letter-p1-el',
-    text: "I hope this year brings you everything you've been wishing for and so much more. Thank you for making my days happier, my bad days easier, and my life a little more beautiful just by being in it. 🥺💖"
-  },
-  {
-    id: 'letter-p2-el',
-    text: "I'm so lucky to have you, and I can't wait to make a million more memories with you. Here's to you, your dreams, and all the happiness you deserve."
-  },
-  {
-    id: 'letter-closing-el',
-    text: "Happy Birthday.you are more than you know for me. 🫶🏻🎂❤️"
-  }
-];
+  'letter-headline-el',
+  'letter-p1-el',
+  'letter-p2-el',
+  'letter-closing-el'
+].map(id => {
+  const element = document.getElementById(id);
+  if (!element) return { id, text: '' };
+
+  const source = document.createElement('div');
+  source.innerHTML = element.innerHTML.replace(/<br\s*\/?>/gi, '\u0000');
+  return {
+    id,
+    text: source.textContent.replace(/\s+/g, ' ').trim().replace(/\u0000/g, '\n')
+  };
+});
 
 let letterTypewriterTimer = null;
 let isLetterTyping = false;
